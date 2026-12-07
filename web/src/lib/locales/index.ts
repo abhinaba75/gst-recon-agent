@@ -110,15 +110,6 @@ export const CORE_KEYS = [
   "palette_empty",
   "source_demo",
   "source_own",
-  "login_signup_title",
-  "login_signup_sub",
-  "login_name",
-  "login_register",
-  "login_password_hint",
-  "login_have_account",
-  "login_no_account",
-  "login_or",
-  "login_continue_with",
   "login_provider_error",
 ] as const;
 

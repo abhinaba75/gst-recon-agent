@@ -28,7 +28,6 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from "@/components/ui/message-scroller";
-import { BorderBeam } from "@/components/ui/border-beam";
 import { Spinner } from "@/components/ui/spinner";
 
 interface Message {
@@ -54,7 +53,7 @@ const SUGGESTIONS = ["asst_q1", "asst_q2", "asst_q3", "asst_q4"] as const;
  */
 export function AssistantComposer({
   lang,
-  theme = "light",
+  theme: _theme = "light",
   draft,
   busy,
   source,
@@ -75,52 +74,46 @@ export function AssistantComposer({
   onSend: () => void;
 }) {
   return (
-    <BorderBeam size="md" colorVariant="colorful" theme={theme} className="rounded-[20px]">
-      {/* No static border of its own: inside the beam that would read as two
-          edges. The surface stays opaque so the beam has something to sit on,
-          and the group's focus ring is kept — a keyboard user needs to see
-          where the caret went. */}
-      <InputGroup className="h-auto w-full flex-col items-stretch gap-2 rounded-[20px] border-0 bg-card p-2 shadow-none dark:bg-card">
-        <InputGroupTextarea
-          id={inputId}
-          ref={inputRef}
-          rows={2}
-          value={draft}
-          onChange={(e) => onDraft(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
-              e.preventDefault();
-              onSend();
-            }
-          }}
-          placeholder={tr("asst_placeholder", lang)}
-          className="min-h-12 border-0 bg-transparent text-[0.92rem] shadow-none focus-visible:ring-0"
-        />
-        <div className="flex items-center gap-2">
-          {source && (
-            <Badge
-              variant="secondary"
-              className="h-6 rounded-full px-2 text-[0.72rem] font-normal"
-            >
-              {source === "model"
-                ? tr("asst_source_model", lang)
-                : tr("asst_source_guide", lang)}
-            </Badge>
-          )}
-          <Kbd className="hidden sm:inline-flex">Enter</Kbd>
-          <Button
-            type="submit"
-            size="icon-sm"
-            className="ms-auto rounded-full"
-            disabled={busy || draft.trim().length === 0}
-            aria-label={tr("asst_send", lang)}
-            title={tr("asst_send", lang)}
+    <InputGroup className="h-auto w-full flex-col items-stretch gap-2 rounded-lg border border-border bg-card p-2 shadow-sm focus-within:border-primary/60 transition-colors">
+      <InputGroupTextarea
+        id={inputId}
+        ref={inputRef}
+        rows={2}
+        value={draft}
+        onChange={(e) => onDraft(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            onSend();
+          }
+        }}
+        placeholder={tr("asst_placeholder", lang)}
+        className="min-h-12 border-0 bg-transparent text-[0.92rem] shadow-none focus-visible:ring-0"
+      />
+      <div className="flex items-center gap-2">
+        {source && (
+          <Badge
+            variant="secondary"
+            className="h-6 rounded-full px-2 text-[0.72rem] font-normal"
           >
-            {busy ? <Spinner className="text-current" /> : <ArrowUpIcon aria-hidden="true" />}
-          </Button>
-        </div>
-      </InputGroup>
-    </BorderBeam>
+            {source === "model"
+              ? tr("asst_source_model", lang)
+              : tr("asst_source_guide", lang)}
+          </Badge>
+        )}
+        <Kbd className="hidden sm:inline-flex">Enter</Kbd>
+        <Button
+          type="submit"
+          size="icon-sm"
+          className="ms-auto rounded-full"
+          disabled={busy || draft.trim().length === 0}
+          aria-label={tr("asst_send", lang)}
+          title={tr("asst_send", lang)}
+        >
+          {busy ? <Spinner className="text-current" /> : <ArrowUpIcon aria-hidden="true" />}
+        </Button>
+      </div>
+    </InputGroup>
   );
 }
 

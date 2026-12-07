@@ -113,6 +113,9 @@ export const HI: Record<string, string> = {
     "जब तक आप पुष्टि नहीं करते, कुछ नहीं भेजा जाता। नोटिस आपकी बही और इस अवधि की GSTR-2B स्थिति के अनुसार है।",
   login_title: "वर्कस्पेस में साइन इन करें",
   login_sub: "भारतीय MSME के लिए GST क्रेडिट वसूली",
+  login_clerk_unconfigured:
+    "इस डिप्लॉयमेंट पर होस्टेड साइन-इन कॉन्फ़िगर नहीं है। एडमिनिस्ट्रेटर से इंजन पर Clerk कुंजियाँ (RECON_CLERK_ISSUER, RECON_CLERK_SECRET_KEY, RECON_CLERK_PUBLISHABLE_KEY) सेट करवाएँ।",
+  login_error_title: "साइन इन पूरा नहीं हो सका।",
   login_email: "ईमेल",
   login_password: "पासवर्ड",
   login_submit: "साइन इन",

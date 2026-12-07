@@ -115,7 +115,7 @@ export function SiteHeader({
 
           <Select value={lang} onValueChange={setLang}>
             <SelectTrigger
-              className="w-[7.5rem] max-w-[38vw]"
+              className="h-9 w-[7.5rem] min-w-0 max-w-[38vw]"
               aria-label={tr("nav_language", lang)}
             >
               <SelectValue>{localeOf(lang).native}</SelectValue>
@@ -154,7 +154,7 @@ export function SiteHeader({
                 </button>
               </HoverCardTrigger>
               <HoverCardContent className="w-64 text-[0.82rem] leading-relaxed">
-                <p className="font-medium">
+                <p className="font-medium [overflow-wrap:anywhere]">
                   {tr("signed_in_as", lang)} <span translate="no">{user.email}</span>
                 </p>
                 <p className="text-muted-foreground mt-1">

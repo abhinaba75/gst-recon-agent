@@ -45,7 +45,7 @@ export function Activity({
   const snapshot = useSnapshot();
   return (
     <section id="activity" className="border-border scroll-mt-6 border-t">
-      <div className="shell py-14">
+      <div className="shell py-12 md:py-14">
         <SectionHead
           id="activity-title"
           titleKey="log_title"
@@ -72,7 +72,7 @@ export function Activity({
                   >
                     {tr(TAG_LABEL[e.tag], lang)}
                   </Badge>
-                  <ItemContent className="min-w-[16rem] flex-1">
+                  <ItemContent className="min-w-0 flex-1 basis-64">
                     <ItemDescription className="line-clamp-none text-[0.9rem] leading-relaxed text-foreground">
                       {e.text}
                     </ItemDescription>
@@ -100,7 +100,7 @@ const GLOSSARY: [string, string, "exact" | "ai" | "missing" | "portal_only"][] =
 export function Glossary({ lang }: { lang: Lang }) {
   return (
     <section id="glossary" className="border-border scroll-mt-6 border-t">
-      <div className="shell py-14">
+      <div className="shell py-12 md:py-14">
         <SectionHead id="glossary-title" titleKey="glossary_title" lang={lang} />
         <ItemGroup className="grid gap-4 md:grid-cols-2">
           {GLOSSARY.map(([key, , status]) => (

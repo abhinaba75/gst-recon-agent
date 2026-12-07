@@ -6,9 +6,8 @@
  * Clerk is the one sign-in option whose settings live entirely in its
  * dashboard: accounts, email verification, password reset, social
  * connections, attack protection. When the engine reports a publishable key
- * this component mounts {@link ClerkProvider} and, instead of the built-in
- * form, the card holds Clerk's own hosted `<SignIn />` — themed by this
- * project's CSS variables, because Clerk reads its palette from the same
+ * this component mounts {@link ClerkProvider} and the card holds Clerk's own
+ * hosted `<SignIn />` — themed by this project's CSS variables, because Clerk reads its palette from the same
  * custom properties shadcn sets. The workspace never learns about Clerk: a
  * successful session is exchanged for the same opaque token every other
  * sign-in produces, and {@link App}'s `onSignedIn` runs as it always has.
@@ -91,8 +90,8 @@ export function clerkWorksHere(config: ClerkConfig, here?: string): boolean {
  * ClerkProvider and its hosted card are third-party code that mounts into
  * this tree; if it throws — a handshake failure, an SDK surprise — React
  * unmounts everything above it, which is how the page goes blank. The
- * boundary contains the damage to Clerk's own slot; the password form below
- * is this project's code and keeps working. Exported so the account button
+ * boundary contains the damage to Clerk's own slot; the page around it is
+ * this project's code and keeps working. Exported so the account button
  * in the header is protected by exactly the same rule.
  */
 export class ClerkBoundary extends Component<
@@ -107,7 +106,7 @@ export class ClerkBoundary extends Component<
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     // Said once in the console for whoever is watching; the UI falls back.
-    console.error("Clerk sign-in failed; the password form stays available.", error, info.componentStack);
+    console.error("Clerk sign-in failed; the page around it stays available.", error, info.componentStack);
     this.props.onFail();
   }
 
@@ -244,8 +243,8 @@ export function ClerkSignIn({
         <TriangleAlertIcon aria-hidden="true" />
         <AlertTitle>Sign-in unavailable</AlertTitle>
         <AlertDescription>
-          The hosted sign-in could not be loaded after a retry. The password
-          form is unaffected.
+          The hosted sign-in could not be loaded after a retry. Reload the
+          page to try again.
         </AlertDescription>
       </Alert>
     );

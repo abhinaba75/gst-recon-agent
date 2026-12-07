@@ -1,0 +1,13 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/auth/options",
+      "mountPath": "/api/auth",
+      "method": "GET",
+      "module": [
+        "api/auth/options.ts:onRequestGet"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

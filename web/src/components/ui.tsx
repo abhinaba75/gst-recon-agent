@@ -81,11 +81,11 @@ export function SectionHead({
   const english = alt(titleKey, lang);
   return (
     <header className="mb-6 max-w-3xl">
-      <h2 id={id} className="text-[1.75rem] font-semibold md:text-[2rem]">
+      <h2 id={id} className="section-title">
         {tr(titleKey, lang)}
       </h2>
       {english && (
-        <p className="text-muted-foreground mt-1 text-[0.95rem]" lang="en">
+        <p className="section-sub" lang="en">
           {english}
         </p>
       )}

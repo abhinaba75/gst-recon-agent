@@ -14,4 +14,10 @@ if [ -x .venv/bin/python ]; then
 fi
 
 cd web
-exec bun run dev
+if command -v bun >/dev/null 2>&1; then
+  exec bun run dev
+else
+  exec npm run dev
+fi
+
+

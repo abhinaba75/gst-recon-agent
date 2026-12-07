@@ -1,7 +1,7 @@
-import { ArrowRightIcon, BadgeCheckIcon } from "lucide-react";
+import { BadgeCheckIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, LiquidMetalButton } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -16,6 +16,7 @@ import {
   ItemMedia,
 } from "@/components/ui/item";
 import { alt, tr, type Lang } from "../lib/i18n";
+import { SectionHead } from "./ui";
 
 const STEPS = [
   ["gs_step1_t", "gs_step1_d"],
@@ -35,19 +36,7 @@ export function GetStarted({ lang }: { lang: Lang }) {
   return (
     <section id="get-started" className="border-border scroll-mt-20 border-b">
       <div className="shell py-12 md:py-14">
-        <header className="mb-6 max-w-3xl">
-          <h2 className="text-[1.75rem] font-semibold md:text-[2rem]">
-            {tr("gs_title", lang)}
-          </h2>
-          {alt("gs_title", lang) && (
-            <p className="text-muted-foreground mt-1 text-[0.95rem]" lang="en">
-              {alt("gs_title", lang)}
-            </p>
-          )}
-          <p className="prose-note text-muted-foreground mt-3 text-[0.98rem]">
-            {tr("gs_sub", lang)}
-          </p>
-        </header>
+        <SectionHead id="get-started-title" titleKey="gs_title" subKey="gs_sub" lang={lang} />
 
         <Card className="mb-5 gap-3 py-5">
           <CardHeader>
@@ -127,12 +116,11 @@ export function GetStarted({ lang }: { lang: Lang }) {
         </div>
 
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          <Button asChild size="lg" className="min-h-11 w-full sm:w-auto">
-            <a href="#submit">
-              {tr("nav_submit", lang)}
-              <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
-            </a>
-          </Button>
+          <LiquidMetalButton
+            label={tr("nav_submit", lang)}
+            href="#submit"
+            size="lg"
+          />
           <Button asChild variant="outline" size="lg" className="min-h-11 w-full sm:w-auto">
             <a href="#recovery">{tr("nav_recovery", lang)}</a>
           </Button>

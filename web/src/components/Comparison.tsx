@@ -1,4 +1,3 @@
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Card,
   CardContent,
@@ -26,7 +25,7 @@ import { CheckIcon, FunctionSquareIcon } from "lucide-react";
 import { inr } from "../lib/format";
 import { alt, tr, type Lang } from "../lib/i18n";
 import { rescuedOf, useSnapshot } from "../lib/snapshot";
-import { Stamp } from "./ui";
+import { SectionHead, Stamp } from "./ui";
 
 const RULES = ["rule_gstin", "rule_tax", "rule_number"] as const;
 
@@ -43,17 +42,8 @@ export function Comparison({ lang }: { lang: Lang }) {
 
   return (
     <section id="compare" className="border-border scroll-mt-6 border-t">
-      <div className="shell py-14">
-        <header className="mb-6 max-w-3xl">
-          <h2 id="compare-title" className="text-[1.75rem] font-semibold md:text-[2rem]">
-            {tr("compare_title", lang)}
-          </h2>
-          {alt("compare_title", lang) && (
-            <p className="text-muted-foreground mt-1 text-[0.95rem]" lang="en">
-              {alt("compare_title", lang)}
-            </p>
-          )}
-        </header>
+      <div className="shell py-12 md:py-14">
+        <SectionHead id="compare-title" titleKey="compare_title" lang={lang} />
 
         <div className="grid gap-5 lg:grid-cols-2">
           {/* The failure, reconstructed exactly as a spreadsheet behaves. */}
@@ -67,13 +57,15 @@ export function Comparison({ lang }: { lang: Lang }) {
               )}
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
-              <Alert variant="destructive">
-                <FunctionSquareIcon aria-hidden="true" />
-                <AlertTitle>{tr("formula_label", lang)}</AlertTitle>
-                <AlertDescription>
-                  <code translate="no">=VLOOKUP(A2, &apos;GSTR-2B&apos;!A:F, 2, FALSE)</code>
-                </AlertDescription>
-              </Alert>
+              <div className="bg-muted/50 border-border flex flex-wrap items-center justify-between gap-2 rounded-md border px-3 py-2 text-[0.85rem]">
+                <div className="text-muted-foreground flex items-center gap-1.5 font-medium">
+                  <FunctionSquareIcon className="size-4 shrink-0" aria-hidden="true" />
+                  <span>{tr("formula_label", lang)}</span>
+                </div>
+                <code className="bg-background border-border/70 rounded border px-2 py-0.5 font-mono text-xs font-medium" translate="no">
+                  =VLOOKUP(A2, &apos;GSTR-2B&apos;!A:F, 2, FALSE)
+                </code>
+              </div>
 
               <div className="flex flex-col gap-1">
                 <span className="text-neg font-mono text-[1.5rem] tabular-nums">
@@ -88,7 +80,7 @@ export function Comparison({ lang }: { lang: Lang }) {
                 {tr("compare_left_body", lang)}
               </p>
 
-              <Table>
+              <Table className="table-compact">
                 <TableCaption className="sr-only">{tr("compare_left", lang)}</TableCaption>
                 <TableHeader>
                   <TableRow>
@@ -102,14 +94,14 @@ export function Comparison({ lang }: { lang: Lang }) {
                   {failed.map((row) => (
                     <TableRow key={row.register_no}>
                       <TableCell className="whitespace-normal">
-                        <code className="id text-[0.82rem]" translate="no">
+                        <code className="id text-[0.78rem]" translate="no">
                           {row.register_no}
                         </code>
                       </TableCell>
-                      <TableCell className="text-muted-foreground min-w-[8rem] whitespace-normal text-[0.85rem]">
+                      <TableCell className="text-muted-foreground min-w-[7rem] whitespace-normal text-[0.84rem]">
                         {row.supplier_name}
                       </TableCell>
-                      <TableCell className="font-mono text-[0.85rem] tabular-nums">
+                      <TableCell className="text-end font-mono text-[0.84rem] tabular-nums">
                         {inr(row.tax)}
                       </TableCell>
                       <TableCell>
@@ -159,7 +151,7 @@ export function Comparison({ lang }: { lang: Lang }) {
                 {tr("compare_right_body", lang)}
               </p>
 
-              <Table>
+              <Table className="table-compact">
                 <TableCaption className="sr-only">{tr("compare_right", lang)}</TableCaption>
                 <TableHeader>
                   <TableRow>
@@ -174,20 +166,20 @@ export function Comparison({ lang }: { lang: Lang }) {
                   {rescued.map((row) => (
                     <TableRow key={row.register_no}>
                       <TableCell className="whitespace-normal">
-                        <code className="id text-[0.82rem]" translate="no">
+                        <code className="id text-[0.78rem]" translate="no">
                           {row.register_no} → {row.portal_no}
                         </code>
                       </TableCell>
-                      <TableCell className="text-muted-foreground min-w-[8rem] whitespace-normal text-[0.85rem]">
+                      <TableCell className="text-muted-foreground min-w-[7rem] whitespace-normal text-[0.84rem]">
                         {row.supplier_name}
                       </TableCell>
-                      <TableCell className="text-pos font-mono text-[0.85rem] tabular-nums">
+                      <TableCell className="text-pos text-end font-mono text-[0.84rem] tabular-nums">
                         {inr(row.tax)}
                       </TableCell>
                       <TableCell>
                         <Stamp status="ai" conf={row.ai_conf} lang={lang} />
                       </TableCell>
-                      <TableCell className="text-muted-foreground max-w-[20rem] min-w-[12rem] text-[0.82rem] leading-relaxed whitespace-normal">
+                      <TableCell className="text-muted-foreground max-w-[16rem] min-w-[9rem] text-[0.8rem] leading-relaxed whitespace-normal">
                         {row.reason}
                       </TableCell>
                     </TableRow>

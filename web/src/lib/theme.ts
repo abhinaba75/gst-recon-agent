@@ -5,8 +5,8 @@ export type Theme = "light" | "dark";
 export const THEME_STORAGE_KEY = "recon-theme";
 
 const THEME_COLOR: Record<Theme, string> = {
-  light: "#f4f1e8",
-  dark: "#0a0c11",
+  light: "#ffffff",
+  dark: "#000000",
 };
 
 /** Saved choice wins; otherwise follow the device, which is usually right. */

@@ -62,7 +62,7 @@ export function SectionCards({ lang }: { lang: Lang }) {
         label={tr("kpi_total", lang)}
         value={inr(totals.total)}
         badge={
-          <Badge variant="outline">
+          <Badge variant="outline" className="max-w-full">
             <ReceiptIndianRupeeIcon />
             {counts.books}
           </Badge>
@@ -74,7 +74,7 @@ export function SectionCards({ lang }: { lang: Lang }) {
         label={tr("kpi_exact", lang)}
         value={inr(totals.exact)}
         badge={
-          <Badge variant="outline">
+          <Badge variant="outline" className="max-w-full">
             <ShieldCheckIcon />
             {tr("kpi_zero_risk", lang)}
           </Badge>
@@ -86,7 +86,7 @@ export function SectionCards({ lang }: { lang: Lang }) {
         label={tr("kpi_rescued", lang)}
         value={inr(totals.rescued)}
         badge={
-          <Badge variant="outline">
+          <Badge variant="outline" className="max-w-full">
             <TrendingUpIcon />
             {`${share} ${tr("kpi_of_total", lang)}`}
           </Badge>
@@ -98,7 +98,7 @@ export function SectionCards({ lang }: { lang: Lang }) {
         label={tr("kpi_risk", lang)}
         value={inr(totals.risk)}
         badge={
-          <Badge variant="outline">
+          <Badge variant="outline" className="max-w-full">
             <AlertTriangleIcon />
             {tr("kpi_rule88d", lang)}
           </Badge>

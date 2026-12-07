@@ -119,7 +119,7 @@ export function Recovery({
 
   return (
     <section id="recovery" className="border-border scroll-mt-6 border-t">
-      <div className="shell py-14">
+      <div className="shell py-12 md:py-14">
         <SectionHead
           id="recovery-title"
           titleKey="recovery_title"
@@ -133,7 +133,7 @@ export function Recovery({
             <p className="text-neg font-mono text-[1.7rem] tabular-nums">
               {inr(snapshot.totals.risk)}
             </p>
-            <p className="text-muted-foreground flex items-center gap-1.5 text-[0.85rem]">
+            <p className="text-muted-foreground flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.85rem]">
               <Badge variant="outline">{recovery.length}</Badge>
               {tr("col_books", lang)} · {tr("kpi_rule88d", lang)}
               <HoverInfo label={tr("hover_rule88d_label", lang)}>
@@ -147,13 +147,13 @@ export function Recovery({
           {recovery.map((row) => {
             const contact = row.phone || row.email;
             return (
-              <Item
-                key={row.register_no}
-                role="listitem"
-                variant="outline"
-                className="flex-wrap items-start gap-x-5 gap-y-3 rounded-xl p-5 shadow-xs"
-              >
-                <ItemContent className="min-w-[16rem] gap-1">
+                <Item
+                  key={row.register_no}
+                  role="listitem"
+                  variant="outline"
+                  className="flex-wrap items-start gap-x-5 gap-y-3 rounded-xl p-4 shadow-xs sm:p-5"
+                >
+                <ItemContent className="min-w-0 flex-1 basis-64 gap-1">
                   <ItemTitle className="flex-wrap gap-2 text-base">
                     <Stamp status="missing" lang={lang} />
                     {row.supplier_name}
@@ -165,12 +165,12 @@ export function Recovery({
                       <span className="mt-2 block">{tr("hover_supplier", lang)}</span>
                     </HoverInfo>
                   </ItemTitle>
-                  <ItemDescription className="line-clamp-none text-[0.85rem]">
-                    <code translate="no">{row.register_no}</code> ·{" "}
-                    <span className="font-mono tabular-nums">{inr(row.tax)}</span> ·{" "}
-                    <span translate="no">{row.supplier_gstin}</span>
+                  <ItemDescription className="line-clamp-none flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[0.85rem]">
+                    <code className="id text-[0.8rem]" translate="no">{row.register_no}</code>
+                    <span className="font-mono tabular-nums">{inr(row.tax)}</span>
+                    <span className="id text-[0.78rem]" translate="no">{row.supplier_gstin}</span>
                   </ItemDescription>
-                  <ItemDescription className="line-clamp-none text-[0.82rem]">
+                  <ItemDescription className="line-clamp-none min-w-0 text-[0.82rem] [overflow-wrap:anywhere]">
                     {contact || tr("no_contact", lang)}
                     {row.email && row.phone ? ` · ${row.email}` : ""}
                   </ItemDescription>

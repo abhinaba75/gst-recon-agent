@@ -211,7 +211,7 @@ export function AppSidebar({
       <SidebarFooter>
         <SidebarSeparator />
         <div className="px-2 pb-2">
-          <p className="text-muted-foreground text-xs">
+          <p className="text-muted-foreground text-xs [overflow-wrap:anywhere]">
             {tr("signed_in_as", lang)} {user.email}
           </p>
           <Button

@@ -16,13 +16,13 @@ export function Kpis({ lang }: { lang: Lang }) {
   const english = alt("kpi_title", lang);
 
   return (
-    <section id="numbers" className="shell scroll-mt-20 py-10 lg:py-12">
+    <section id="numbers" className="shell scroll-mt-20 py-12 md:py-14">
       <header className="mb-6 max-w-3xl">
-        <h2 className="text-[1.5rem] font-semibold md:text-[1.85rem]">
+        <h2 className="section-title">
           {tr("kpi_title", lang)}
         </h2>
         {english && (
-          <p className="text-muted-foreground mt-1 text-[0.95rem]" lang="en">
+          <p className="section-sub" lang="en">
             {english}
           </p>
         )}

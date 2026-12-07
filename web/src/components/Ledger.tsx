@@ -190,12 +190,15 @@ export function Ledger({ lang }: { lang: Lang }) {
                     <TableHead>{tr("col_portal", lang)}</TableHead>
                     <TableHead>{tr("col_supplier", lang)}</TableHead>
                     <TableHead>{tr("col_gstin", lang)}</TableHead>
-                    <TableHead aria-sort={sortDesc ? "descending" : "ascending"}>
+                    <TableHead
+                      aria-sort={sortDesc ? "descending" : "ascending"}
+                      className="text-end"
+                    >
                       <Button
                         type="button"
                         variant="ghost"
                         size="sm"
-                        className="-ms-2 h-8 gap-1 px-2 text-[0.85rem] font-semibold"
+                        className="-ms-2 h-8 gap-1 px-2 text-[0.8rem] font-semibold"
                         onClick={() => {
                           setSortDesc((v) => !v);
                           setPage(1);
@@ -208,7 +211,7 @@ export function Ledger({ lang }: { lang: Lang }) {
                       </Button>
                     </TableHead>
                     <TableHead>{tr("col_status", lang)}</TableHead>
-                    <TableHead>{tr("col_conf", lang)}</TableHead>
+                    <TableHead className="text-end">{tr("col_conf", lang)}</TableHead>
                     <TableHead>{tr("col_evidence", lang)}</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -216,24 +219,24 @@ export function Ledger({ lang }: { lang: Lang }) {
                   {visible.map((m) => (
                     <TableRow key={`${m.register_no}-${m.portal_no}`}>
                       <TableCell data-label={tr("col_books", lang)}>
-                        <code className="id text-[0.82rem]" translate="no">
+                        <code className="id text-[0.78rem]" translate="no">
                           {m.register_no}
                         </code>
                       </TableCell>
                       <TableCell data-label={tr("col_portal", lang)}>
-                        <code className="id text-[0.82rem]" translate="no">
+                        <code className="id text-[0.78rem]" translate="no">
                           {m.portal_no}
                         </code>
                       </TableCell>
                       <TableCell
                         data-label={tr("col_supplier", lang)}
-                        className="min-w-[12rem] whitespace-normal"
+                        className="min-w-[9rem] whitespace-normal"
                       >
                         {m.supplier_name}
                       </TableCell>
                       <TableCell data-label={tr("col_gstin", lang)}>
                         <code
-                          className="id text-muted-foreground text-[0.78rem]"
+                          className="id text-muted-foreground text-[0.74rem]"
                           translate="no"
                         >
                           {m.supplier_gstin}
@@ -241,7 +244,7 @@ export function Ledger({ lang }: { lang: Lang }) {
                       </TableCell>
                       <TableCell
                         data-label={tr("col_itc", lang)}
-                        className="font-mono tabular-nums"
+                        className="text-end font-mono tabular-nums"
                       >
                         {inr(m.tax)}
                       </TableCell>
@@ -250,13 +253,13 @@ export function Ledger({ lang }: { lang: Lang }) {
                       </TableCell>
                       <TableCell
                         data-label={tr("col_conf", lang)}
-                        className="text-muted-foreground font-mono text-[0.82rem] tabular-nums"
+                        className="text-muted-foreground text-end font-mono text-[0.78rem] tabular-nums"
                       >
                         {m.ai_conf ? `${m.ai_conf}%` : "—"}
                       </TableCell>
                       <TableCell
                         data-label={tr("col_evidence", lang)}
-                        className="text-muted-foreground max-w-[24rem] min-w-[14rem] text-[0.82rem] leading-relaxed whitespace-normal"
+                        className="text-muted-foreground max-w-[18rem] min-w-[11rem] text-[0.82rem] leading-relaxed whitespace-normal"
                       >
                         {m.reason || "—"}
                       </TableCell>
@@ -270,7 +273,7 @@ export function Ledger({ lang }: { lang: Lang }) {
 
         {pageCount > 1 && (
           <Pagination aria-label={tr("ledger_title", lang)} className="mt-4">
-            <PaginationContent>
+            <PaginationContent className="flex-wrap">
               <PaginationItem>
                 <PaginationPrevious
                   href="#ledger"

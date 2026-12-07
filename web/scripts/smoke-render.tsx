@@ -10,6 +10,7 @@
  * Lazy children (the chart, the assistant) resolve to their fallbacks, which
  * is what a first paint looks like, so this checks the shell.
  */
+import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import {
@@ -19,7 +20,7 @@ import {
 } from "../src/components/Assistant";
 import { ChartCredit } from "../src/components/chart-credit";
 import { PaletteResults, paletteRows } from "../src/components/command-palette";
-import { LoginPage, ProviderButtons } from "../src/components/login-page";
+import { LoginPage } from "../src/components/login-page";
 import { ClerkSignIn, clerkWorksHere, type ClerkConfig } from "../src/components/clerk-signin";
 import { Workspace } from "../src/components/workspace";
 import { EN } from "../src/lib/locales/en";
@@ -57,57 +58,16 @@ const login = render(
   />,
 );
 check("login page rendered", login.length > 1000, `${login.length} chars`);
-check("asks for both fields", login.includes('id="login-email"') && login.includes('id="login-password"'));
-check("password field is masked", login.includes('type="password"'));
+check("no password form remains", !login.includes('type="password"') && !login.includes('id="login-email"'));
+check("no provider buttons on the page", !login.includes("data-provider="));
+check("the page says why hosted sign-in is absent", login.includes(EN.login_clerk_unconfigured));
 check("no figures are shown before signing in", !login.includes("₹1,07,971"));
-check("no decorative OAuth buttons", !/Login with (Google|Apple|Meta)/.test(login));
 check("skip sign-in is offered", login.includes(EN.login_skip), EN.login_skip);
 check("skip note is honest", login.includes(EN.login_skip_note));
 
-// The page mounts the provider buttons only once the engine has answered which
-// providers are live, so the buttons are checked directly — with the engine
-// saying all three are configured, and with none of them being.
-console.log("== social sign-in providers ==");
-const offered = ([
-  ["google", "Google"],
-  ["github", "GitHub"],
-  ["apple", "Apple"],
-] as const).map(([slug, label]) => ({
-  slug,
-  label,
-  configured: true,
-  missing: [] as string[],
-  docs: "https://example.invalid",
-}));
-const providerHtml = render(<ProviderButtons providers={offered} lang="en" />);
-check(
-  "every live provider gets a button",
-  (providerHtml.match(/data-provider=/g) ?? []).length === 3,
-  `${(providerHtml.match(/data-provider=/g) ?? []).length} buttons`,
-);
-check(
-  "each button names the provider it starts",
-  offered.every((p) => providerHtml.includes(`data-provider="${p.slug}"`)),
-);
-check(
-  "each button carries its provider's own mark",
-  (providerHtml.match(/viewBox="0 0 24 24"/g) ?? []).length === 3,
-);
-check(
-  "the buttons say what they do",
-  providerHtml.includes("Continue with Google") && providerHtml.includes("Continue with Apple"),
-);
-check(
-  "the buttons are shadcn buttons",
-  (providerHtml.match(/data-slot="button"/g) ?? []).length === 3,
-);
-const unconfigured = render(
-  <ProviderButtons
-    providers={offered.map((p) => ({ ...p, configured: false, missing: ["RECON_X"] }))}
-    lang="en"
-  />,
-);
-check("a provider nobody configured is not offered", unconfigured === "", unconfigured);
+// The start URL builder survives even though the page no longer renders
+// provider buttons: a flow started elsewhere (an email link, a bookmark)
+// still has to be able to come home.
 check(
   "the start URL carries the page's origin, so the callback can come home",
   providerStartUrl("apple", "https://shop.example") ===
@@ -146,7 +106,7 @@ const clerkAbsent = render(
   </ClerkSignIn>,
 );
 check(
-  "no Clerk config means no card and the form carries the page",
+  "no Clerk config means no card and the fallback message carries the page",
   clerkAbsent.includes("after-clerk"),
 );
 const clerkForeign = render(
@@ -335,12 +295,11 @@ const composer = render(
     inputId="asst-probe"
     onDraft={noop}
     onSend={noop}
-  />,
+  />
 );
-check("the question box rides the animated beam", composer.includes("data-beam"));
 check(
-  "the beam hugs the box's own radius",
-  composer.includes("rounded-[20px]"),
+  "the question box is framed as an input group",
+  composer.includes('data-slot="input-group"'),
 );
 check(
   "the box is a real labelled textarea",

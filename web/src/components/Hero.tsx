@@ -1,7 +1,7 @@
-import { ArrowRightIcon, ReceiptIndianRupeeIcon } from "lucide-react";
+import { ReceiptIndianRupeeIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, LiquidMetalButton } from "@/components/ui/button";
 import {
   Card,
   CardAction,
@@ -29,43 +29,31 @@ export function Hero({ lang }: { lang: Lang }) {
   const english = alt("hero_title", lang);
 
   return (
-    <section id="top" className="border-border relative scroll-mt-16 overflow-hidden border-b">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-24 h-72 opacity-70"
-        style={{
-          background:
-            "radial-gradient(48% 100% at 12% 0%, color-mix(in oklab, var(--brass) 16%, transparent), transparent 72%), radial-gradient(46% 100% at 82% 6%, color-mix(in oklab, var(--pos) 12%, transparent), transparent 72%)",
-        }}
-      />
-      <div className="shell relative py-10 md:py-16">
-        <Badge
-          variant="outline"
-          className="text-muted-foreground h-7 gap-1.5 px-3 text-[0.78rem] font-normal"
-        >
-          <ReceiptIndianRupeeIcon aria-hidden="true" />
-          {tr("hero_eyebrow", lang)}
-        </Badge>
+    <section id="top" className="border-border relative scroll-mt-16 border-b">
+      <div className="shell py-8 md:py-12">
+        <div className="text-muted-foreground flex items-center gap-1.5 text-[0.8rem] font-medium tracking-wide">
+          <ReceiptIndianRupeeIcon className="text-primary size-4" aria-hidden="true" />
+          <span>{tr("hero_eyebrow", lang)}</span>
+        </div>
 
-        <h1 className="mt-5 max-w-3xl text-[1.9rem] leading-[1.12] font-semibold md:text-[3rem]">
+        <h1 className="mt-4 max-w-3xl text-[1.85rem] leading-[1.18] font-semibold md:text-[2.65rem]">
           {tr("hero_title", lang)}
         </h1>
         {english && (
-          <p className="text-muted-foreground mt-2 text-[1.05rem]" lang="en">
+          <p className="text-muted-foreground mt-1.5 text-[1rem]" lang="en">
             {english}
           </p>
         )}
 
-        <p className="prose-note text-muted-foreground mt-6 text-[1.02rem]">{tr("hero_sub", lang)}</p>
-        <p className="prose-note text-muted-foreground mt-3 text-[0.95rem]">{tr("hero_body", lang)}</p>
+        <p className="prose-note text-muted-foreground mt-4 text-[0.98rem] leading-relaxed">{tr("hero_sub", lang)}</p>
+        <p className="prose-note text-muted-foreground mt-2 text-[0.92rem] leading-relaxed">{tr("hero_body", lang)}</p>
 
         <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          <Button asChild size="lg" className="min-h-11 w-full focus-visible:ring-3 sm:w-auto">
-            <a href="#get-started">
-              {tr("cta_start", lang)}
-              <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
-            </a>
-          </Button>
+          <LiquidMetalButton
+            label={tr("cta_start", lang)}
+            href="#get-started"
+            size="lg"
+          />
           <Button
             asChild
             variant="outline"
@@ -74,45 +62,47 @@ export function Hero({ lang }: { lang: Lang }) {
           >
             <a href="#numbers">{tr("cta_numbers", lang)}</a>
           </Button>
-          <span className="text-muted-foreground text-[0.85rem] sm:ms-1">
+          <span className="text-muted-foreground text-[0.85rem] sm:ms-1 sm:self-center">
             {tr("cta_start_hint", lang)}
           </span>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          <Card className="gap-3 py-4">
+          <Card className="@container/card gap-3 py-4">
             <CardHeader>
               <CardDescription>{tr("kpi_exact", lang)}</CardDescription>
-              <CardTitle className="font-mono text-2xl font-semibold tabular-nums">
+              <CardTitle className="font-mono text-[1.6rem] font-semibold tabular-nums @[220px]/card:text-2xl">
                 {inr(totals.exact)}
               </CardTitle>
               <CardAction>
-                <Badge variant="outline">{inrShort(totals.exact, lang)}</Badge>
+                <Badge variant="outline" className="whitespace-nowrap">{inrShort(totals.exact, lang)}</Badge>
               </CardAction>
             </CardHeader>
           </Card>
 
-          <Card className="gap-3 py-4">
+          <Card className="@container/card gap-3 py-4">
             <CardHeader>
               <CardDescription>{tr("kpi_rescued", lang)}</CardDescription>
-              <CardTitle className="text-brass font-mono text-2xl font-semibold tabular-nums">
+              <CardTitle className="text-brass font-mono text-[1.6rem] font-semibold tabular-nums @[220px]/card:text-2xl">
                 {inr(totals.rescued)}
               </CardTitle>
               <CardAction>
-                <Badge variant="outline">{pct(totals.rescued / (totals.total || 1))}</Badge>
+                <Badge variant="outline" className="whitespace-nowrap">{pct(totals.rescued / (totals.total || 1))}</Badge>
               </CardAction>
             </CardHeader>
           </Card>
 
-          <Card className="gap-3 py-4 sm:col-span-2 xl:col-span-1">
+          <Card className="@container/card gap-3 py-4 sm:col-span-2 xl:col-span-1">
             <CardHeader>
               <CardDescription>{tr("kpi_risk", lang)}</CardDescription>
-              <CardTitle className="text-neg font-mono text-2xl font-semibold tabular-nums">
+              <CardTitle className="text-neg font-mono text-[1.6rem] font-semibold tabular-nums @[220px]/card:text-2xl">
                 {inr(totals.risk)}
               </CardTitle>
               <CardAction>
-                <Badge variant="outline">
-                  {tr("kpi_rule88d", lang)} · {snapshot.period}
+                <Badge variant="outline" className="max-w-full">
+                  <span className="truncate">
+                    {tr("kpi_rule88d", lang)} · {snapshot.period}
+                  </span>
                 </Badge>
               </CardAction>
             </CardHeader>

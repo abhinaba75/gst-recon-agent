@@ -21,101 +21,103 @@
    ───────────────────────────────────────────────────────────────────────── */
 
 :root {
-  /* Day */
-  --background: #f4f1e8;
-  --foreground: #14161b;
-  --card: #fffefb;
-  --card-foreground: #14161b;
-  --popover: #fffefb;
-  --popover-foreground: #14161b;
-  --primary: #7d6009;
-  --primary-foreground: #fdfaef;
-  --secondary: #fffefb;
-  --secondary-foreground: #14161b;
-  --muted: #ece7da;
-  --muted-foreground: #565e6c;
-  --accent: #ece7da;
-  --accent-foreground: #14161b;
-  --destructive: #9d2119;
-  --border: #ded8c7;
-  --input: #ded8c7;
-  --ring: #7d6009;
+  /* Day / Light Theme: Clean white and light color theme */
+  --background: #ffffff;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #18181b;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #64748b;
+  --accent: #f1f5f9;
+  --accent-foreground: #09090b;
+  --destructive: #dc2626;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #18181b;
 
-  /* Semantic colours the product adds: money, risk, information. */
-  --pos: #106036;
-  --neg: #9d2119;
-  --info: #2c4a86;
-  --brass: #7d6009;
-  --brass-deep: #634c07;
-  --on-brass: #fdfaef;
+  /* Semantic light colors: money, risk, information */
+  --pos: #16a34a;
+  --neg: #dc2626;
+  --info: #2563eb;
+  --brass: #d97706;
+  --brass-deep: #b45309;
+  --on-brass: #ffffff;
 
-  --chart-1: #7d6009;
-  --chart-2: #106036;
-  --chart-3: #2c4a86;
-  --chart-4: #9d2119;
-  --chart-5: #8a7c5c;
+  --chart-1: #2563eb;
+  --chart-2: #16a34a;
+  --chart-3: #d97706;
+  --chart-4: #dc2626;
+  --chart-5: #64748b;
 
-  --sidebar: #efeade;
-  --sidebar-foreground: #14161b;
-  --sidebar-primary: #7d6009;
-  --sidebar-primary-foreground: #fdfaef;
-  --sidebar-accent: #e4dfd0;
-  --sidebar-accent-foreground: #14161b;
-  --sidebar-border: #ded8c7;
-  --sidebar-ring: #7d6009;
+  --sidebar: #f8fafc;
+  --sidebar-foreground: #09090b;
+  --sidebar-primary: #18181b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #09090b;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #18181b;
 
-  --radius: 16px;
+  --radius: 10px;
   color-scheme: light;
 }
 
 .dark {
-  --background: #0a0c11;
-  --foreground: #eceef2;
-  --card: #151a23;
-  --card-foreground: #eceef2;
-  --popover: #151a23;
-  --popover-foreground: #eceef2;
-  --primary: #e0c15c;
-  --primary-foreground: #191405;
-  --secondary: #101319;
-  --secondary-foreground: #eceef2;
-  --muted: #1b2130;
-  --muted-foreground: #a3acbb;
-  --accent: #1b2130;
-  --accent-foreground: #eceef2;
-  --destructive: #ff8a8a;
-  --border: #262e3d;
-  --input: #2b3446;
-  --ring: #e0c15c;
+  /* Night / Dark Theme: Pure black and white theme */
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #000000;
+  --card-foreground: #ffffff;
+  --popover: #000000;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #121212;
+  --secondary-foreground: #ffffff;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #18181b;
+  --accent-foreground: #ffffff;
+  --destructive: #ffffff;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #ffffff;
 
-  --pos: #4fd08a;
-  --neg: #ff8a8a;
-  --info: #9db4e6;
-  --brass: #e0c15c;
-  --brass-deep: #b8952a;
-  --on-brass: #191405;
+  /* Pure black and white monochrome semantic tokens */
+  --pos: #ffffff;
+  --neg: #71717a;
+  --info: #a1a1aa;
+  --brass: #e4e4e7;
+  --brass-deep: #d4d4d8;
+  --on-brass: #000000;
 
-  --chart-1: #e0c15c;
-  --chart-2: #4fd08a;
-  --chart-3: #9db4e6;
-  --chart-4: #ff8a8a;
-  --chart-5: #8c93a3;
+  --chart-1: #ffffff;
+  --chart-2: #e4e4e7;
+  --chart-3: #a1a1aa;
+  --chart-4: #71717a;
+  --chart-5: #3f3f46;
 
-  --sidebar: #0d1119;
-  --sidebar-foreground: #eceef2;
-  --sidebar-primary: #e0c15c;
-  --sidebar-primary-foreground: #191405;
-  --sidebar-accent: #1b2130;
-  --sidebar-accent-foreground: #eceef2;
-  --sidebar-border: #262e3d;
-  --sidebar-ring: #e0c15c;
+  --sidebar: #000000;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #141414;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #27272a;
+  --sidebar-ring: #ffffff;
 
   color-scheme: dark;
 }
 
 @theme inline {
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
   --font-heading: var(--font-display);
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
@@ -200,8 +202,9 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
     text-wrap: balance;
   }
 
@@ -213,7 +216,7 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--brass) 34%, transparent);
+    background: color-mix(in oklab, var(--primary) 20%, transparent);
   }
 
   /* Wider type on phones: the same page, read one-handed in daylight. */
@@ -244,18 +247,18 @@
     left: -9999px;
     top: 0;
     z-index: 100;
-    background: var(--brass);
-    color: var(--on-brass);
+    background: var(--primary);
+    color: var(--primary-foreground);
     font-weight: 600;
     padding: 0.6rem 1rem;
-    border-radius: 0 0 12px 0;
+    border-radius: 0 0 8px 0;
   }
   .skip-link:focus {
     left: 0;
   }
 
   .shell {
-    max-width: 1180px;
+    max-width: 1120px;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -265,18 +268,11 @@
     }
   }
 
-  /* Touch targets — a thumb in daylight, not a mouse.
-     Icon-only controls are exempt: they sit in dense headers where 44px would
-     push the wordmark off the row, and every one of them has a translated
-     aria-label. Everything a user presses to act stays 44px tall. */
-  [data-slot="button"]:not([data-size^="icon"]),
-  [data-slot="toggle-group-item"],
-  [data-slot="input"],
-  [data-slot="textarea"],
-  [data-slot="select-trigger"],
-  [data-slot="input-group"] {
-    min-block-size: 2.75rem;
-  }
+  /* Control sizes are owned by each component's own scale (buttons
+     36/28/24/44, inputs and selects 32) — no blanket minimum here: a global
+     min-height overrides every explicit size and is what made rows of
+     mixed controls misalign. Where a taller touch target is wanted, the
+     component asks for it locally (min-h-11 on ledger controls, dialogs). */
 
   /* Rubber-stamp chip: the one place caps are deliberate — these labels
      appear on an Indian compliance file. */
@@ -285,25 +281,25 @@
     align-items: center;
     gap: 0.35rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    padding: 0.2rem 0.55rem;
-    border-radius: 6px;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    padding: 0.18rem 0.5rem;
+    border-radius: 4px;
     border: 1px solid currentColor;
-    background: color-mix(in oklab, currentColor 11%, transparent);
+    background: color-mix(in oklab, currentColor 10%, transparent);
     white-space: nowrap;
   }
 
-  /* The primary action, wearing the brass. shadcn's Button owns the shape and
-     the states; this only replaces the fill so the one action a shop owner
-     should press reads as brass in both themes. */
+  /* The primary action. shadcn's Button owns the shape and the states. */
   [data-slot="button"][data-variant="default"] {
-    background: linear-gradient(180deg, #e9cb62, var(--brass-deep));
-    color: var(--on-brass);
-    border-color: color-mix(in oklab, var(--brass-deep) 70%, black);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-color: color-mix(in oklab, var(--primary) 85%, black);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.06);
+    font-weight: 500;
   }
   [data-slot="button"][data-variant="default"]:hover {
-    background: linear-gradient(180deg, #f0d477, var(--brass-deep));
+    opacity: 0.9;
   }
 
   /* Long-form help text — measure-limited, so it stays readable on a tablet. */
@@ -312,11 +308,33 @@
     line-height: 1.65;
   }
 
-  /* Word-wrapping for machine identifiers: a GSTIN or invoice number must
-     never widen a phone screen and cause horizontal scroll. */
+  /* Section heading scale — one rhythm for every section, carried by size
+     and spacing rather than by breaking words. */
+  .section-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .section-sub {
+    margin-block-start: 0.375rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--muted-foreground);
+  }
+  @media (min-width: 768px) {
+    .section-title {
+      font-size: 2rem;
+    }
+  }
+
+  /* Machine identifiers: a GSTIN or invoice number is a token, not prose —
+     it stays on one line at a size fitted to its column, and the table
+     container scrolls rather than the string breaking mid-character. */
   .id {
-    overflow-wrap: anywhere;
+    white-space: nowrap;
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
 
   /* Assistant — a docked panel on desktop, a full sheet on phones. */
@@ -330,8 +348,9 @@
     flex-direction: column;
     background: var(--card);
     border: 1px solid var(--border);
+    border-top: 2px solid var(--primary);
     border-radius: var(--radius);
-    box-shadow: 0 18px 50px rgb(0 0 0 / 0.28);
+    box-shadow: 0 8px 30px rgb(0 0 0 / 0.14);
     z-index: 60;
     overflow: hidden;
   }
@@ -346,7 +365,7 @@
   }
 
   .bubble {
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 0.6rem 0.85rem;
     font-size: 0.92rem;
     line-height: 1.55;
@@ -355,8 +374,8 @@
   }
   .bubble-user {
     align-self: flex-end;
-    background: color-mix(in oklab, var(--brass) 18%, transparent);
-    border: 1px solid color-mix(in oklab, var(--brass) 40%, transparent);
+    background: color-mix(in oklab, var(--primary) 12%, transparent);
+    border: 1px solid color-mix(in oklab, var(--primary) 24%, transparent);
   }
   .bubble-bot {
     align-self: flex-start;
@@ -365,31 +384,61 @@
   }
 
   /* ── Ledger table ─────────────────────────────────────────────────────
-     A real table in the DOM, a labelled card per row on a phone. */
+      A real table in the DOM, a labelled card per row on a phone. The
+      desktop density is tuned so eight columns fit the 1120px shell
+      without horizontal scroll; the wrapper below only as a safety net. */
   .ledger-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
   .ledger-table th {
     position: sticky;
     top: 0;
     z-index: 1;
     text-align: start;
+    font-size: 0.78rem;
     font-weight: 600;
+    letter-spacing: 0.01em;
     color: var(--muted-foreground);
     background: var(--card);
-    padding: 0.6rem 0.75rem;
+    padding: 0.55rem 0.6rem;
     border-bottom: 1px solid var(--border);
     white-space: nowrap;
   }
   .ledger-table td {
-    padding: 0.6rem 0.75rem;
+    padding: 0.55rem 0.6rem;
     border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
     vertical-align: top;
   }
   .ledger-table tbody tr:hover td {
     background: color-mix(in oklab, var(--accent) 70%, transparent);
+  }
+
+  /* Density-only variant for the narrower side-by-side comparison tables —
+     same rhythm as the ledger, no phone restacking. */
+  .table-compact {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  .table-compact th {
+    text-align: start;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--muted-foreground);
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .table-compact td {
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+    vertical-align: top;
+  }
+  .table-compact tr:last-child td {
+    border-bottom: 0;
   }
 
   @media (max-width: 760px) {

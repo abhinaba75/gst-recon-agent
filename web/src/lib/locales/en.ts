@@ -116,6 +116,9 @@ export const EN: Record<string, string> = {
     "Nothing is sent until you confirm. The notice quotes your books and the GSTR-2B position for this period.",
   login_title: "Sign in to the workspace",
   login_sub: "GST credit recovery for Indian MSMEs",
+  login_clerk_unconfigured:
+    "Hosted sign-in is not configured on this deployment. Ask your administrator to set the Clerk keys (RECON_CLERK_ISSUER, RECON_CLERK_SECRET_KEY, RECON_CLERK_PUBLISHABLE_KEY) on the engine.",
+  login_error_title: "Sign-in could not be completed.",
   login_email: "Email",
   login_password: "Password",
   login_submit: "Sign in",
